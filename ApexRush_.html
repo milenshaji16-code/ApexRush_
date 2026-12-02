@@ -1,0 +1,1057 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ApexRush_ | Gaming Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050507;
+      --card: #0d0d12;
+      --card2: #12121a;
+      --text: #f5f5f7;
+      --muted: #9696a3;
+      --accent: #8b5cf6;
+      --accent2: #00e5ff;
+      --green: #35f58b;
+      --border: rgba(255,255,255,.09);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139,92,246,.10), transparent 30%),
+        radial-gradient(circle at 80% 60%, rgba(0,229,255,.07), transparent 30%);
+      z-index: -1;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(5,5,7,.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1150px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #aaaab5;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-button {
+      background: white;
+      color: black;
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 20px 80px;
+      position: relative;
+    }
+
+    .glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      filter: blur(180px);
+      opacity: .14;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      color: #bbb;
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(55px, 10vw, 115px);
+      line-height: .9;
+      letter-spacing: -7px;
+      margin-bottom: 30px;
+    }
+
+    .gradient {
+      background: linear-gradient(
+        90deg,
+        #fff,
+        #9b6cff,
+        #00e5ff
+      );
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      transition: .2s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: white;
+      color: black;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: white;
+      background: rgba(255,255,255,.03);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 110px 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-label {
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 55px);
+      letter-spacing: -2px;
+      margin-bottom: 45px;
+    }
+
+    /* SKILL CARDS */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #12121a, #0a0a0e);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      min-height: 250px;
+      transition: .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(139,92,246,.55);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+
+    .emoji {
+      font-size: 42px;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card .small {
+      position: absolute;
+      bottom: 18px;
+      right: 20px;
+      font-size: 11px;
+      color: #555560;
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 35px 20px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      background: #0b0b10;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -2px;
+    }
+
+    .stat span {
+      color: #777783;
+      font-size: 12px;
+    }
+
+    /* PC SPECS */
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .spec {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: .25s;
+    }
+
+    .spec:hover {
+      border-color: rgba(0,229,255,.4);
+      transform: translateY(-3px);
+    }
+
+    .spec-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(139,92,246,.12);
+      font-size: 25px;
+    }
+
+    .spec h3 {
+      font-size: 15px;
+      color: #858591;
+      font-weight: 500;
+    }
+
+    .spec p {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    /* GAMES */
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .game {
+      min-height: 180px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #17171e, #09090c);
+      transition: .3s;
+    }
+
+    .game:hover {
+      transform: translateY(-7px);
+      border-color: rgba(139,92,246,.5);
+    }
+
+    .game-icon {
+      font-size: 45px;
+      position: absolute;
+      top: 25px;
+      left: 25px;
+    }
+
+    .game h3 {
+      font-size: 20px;
+    }
+
+    .game p {
+      font-size: 12px;
+      color: #777783;
+    }
+
+    /* TESTIMONIAL */
+
+    .testimonial {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      padding: 60px 30px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background:
+        radial-gradient(
+          circle at top,
+          rgba(139,92,246,.14),
+          transparent 55%
+        ),
+        #0d0d12;
+    }
+
+    .quote {
+      font-size: clamp(25px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 25px;
+    }
+
+    .person {
+      color: #777783;
+      font-size: 13px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .discord-box {
+      margin-top: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px 25px;
+      border: 1px solid rgba(88,101,242,.4);
+      border-radius: 15px;
+      background: rgba(88,101,242,.08);
+    }
+
+    .discord-icon {
+      font-size: 28px;
+    }
+
+    .discord-name {
+      font-weight: 900;
+      font-size: 19px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 24px;
+      color: #555560;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .creator {
+      color: #777783;
+    }
+
+    .creator strong {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+
+      .grid,
+      .games {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: none;
+      }
+
+      .specs {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -4px;
+      }
+    }
+
+    @media (max-width: 550px) {
+
+      .grid,
+      .games {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: none;
+      }
+
+      .stat:not(:last-child) {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="nav-inner">
+
+      <div class="logo">
+        ApexRush<span>_</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-button">
+        Contact
+      </a>
+
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="glow"></div>
+
+    <div class="hero-content">
+
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Currently gaming
+      </div>
+
+      <h1>
+        Meet<br>
+        <span class="gradient">ApexRush_</span>
+      </h1>
+
+      <p>
+        A gamer who doesn't simply play the game —
+        he makes the lobby question its life choices.
+        Welcome to the official gaming profile of
+        <strong>Milen V Shaji</strong>.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#games" class="btn btn-primary">
+          Explore Games
+        </a>
+
+        <a href="#setup" class="btn btn-secondary">
+          View Gaming Setup →
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <div class="container">
+
+      <div class="section-label">
+        Player Profile
+      </div>
+
+      <h2 class="section-title">
+        Built different.<br>
+        Plays even better.
+      </h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="emoji">🎯</div>
+
+          <h3>Insane Aim</h3>
+
+          <p>
+            When ApexRush_ locks onto a target,
+            the target has already started writing
+            its goodbye message.
+          </p>
+
+          <span class="small">
+            Aim.exe operational
+          </span>
+        </div>
+
+
+        <div class="card">
+          <div class="emoji">⚡</div>
+
+          <h3>Lightning Reflexes</h3>
+
+          <p>
+            Fast reactions, quick decisions and
+            absolutely questionable amounts of time
+            spent gaming.
+          </p>
+
+          <span class="small">
+            Reaction time: classified
+          </span>
+        </div>
+
+
+        <div class="card">
+          <div class="emoji">🧠</div>
+
+          <h3>Big Brain Plays</h3>
+
+          <p>
+            Strategic thinking combined with
+            random decisions that somehow work
+            every single time.
+          </p>
+
+          <span class="small">
+            500 IQ moment
+          </span>
+        </div>
+
+
+        <div class="card">
+          <div class="emoji">🔥</div>
+
+          <h3>Clutch Mode</h3>
+
+          <p>
+            The moment the situation becomes impossible,
+            ApexRush_ somehow becomes even more dangerous.
+          </p>
+
+          <span class="small">
+            Clutch.exe loaded
+          </span>
+        </div>
+
+
+        <div class="card">
+          <div class="emoji">💀</div>
+
+          <h3>Lobby Destroyer</h3>
+
+          <p>
+            Enemies enter the lobby with confidence
+            and leave with a completely different
+            understanding of gaming.
+          </p>
+
+          <span class="small">
+            RIP opponents
+          </span>
+        </div>
+
+
+        <div class="card">
+          <div class="emoji">🏆</div>
+
+          <h3>Competitive Mindset</h3>
+
+          <p>
+            Winning is preferred. Losing is temporarily
+            blamed on ping, teammates, mouse, keyboard,
+            chair and occasionally the moon.
+          </p>
+
+          <span class="small">
+            Totally not an excuse
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STATS -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-label">
+        Gamer Statistics
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>∞</strong>
+          <span>Gaming Potential</span>
+        </div>
+
+        <div class="stat">
+          <strong>999+</strong>
+          <span>Clutch Moments</span>
+        </div>
+
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Gaming Energy</span>
+        </div>
+
+        <div class="stat">
+          <strong>0%</strong>
+          <span>Rage Quit* </span>
+        </div>
+
+      </div>
+
+      <p style="
+        text-align:center;
+        color:#555560;
+        font-size:11px;
+        margin-top:12px;
+      ">
+        *Statistics may have been heavily influenced by memes.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PC SETUP -->
+
+  <section id="setup">
+
+    <div class="container">
+
+      <div class="section-label">
+        Battle Station
+      </div>
+
+      <h2 class="section-title">
+        The machine<br>
+        behind the madness.
+      </h2>
+
+      <div class="specs">
+
+        <div class="spec">
+
+          <div class="spec-icon">
+            🎮
+          </div>
+
+          <div>
+            <h3>Graphics Card</h3>
+            <p>NVIDIA RTX 2050</p>
+          </div>
+
+        </div>
+
+
+        <div class="spec">
+
+          <div class="spec-icon">
+            🧠
+          </div>
+
+          <div>
+            <h3>Processor</h3>
+            <p>AMD Ryzen 5 8645HS</p>
+          </div>
+
+        </div>
+
+
+        <div class="spec">
+
+          <div class="spec-icon">
+            ⚡
+          </div>
+
+          <div>
+            <h3>Gaming Philosophy</h3>
+            <p>Performance > Excuses</p>
+          </div>
+
+        </div>
+
+
+        <div class="spec">
+
+          <div class="spec-icon">
+            🖥️
+          </div>
+
+          <div>
+            <h3>Primary Operator</h3>
+            <p>ApexRush_</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- GAMES -->
+
+  <section id="games">
+
+    <div class="container">
+
+      <div class="section-label">
+        Frequently Played
+      </div>
+
+      <h2 class="section-title">
+        Where ApexRush_<br>
+        spends his free time.
+      </h2>
+
+      <div class="games">
+
+        <div class="game">
+          <div class="game-icon">⛏️</div>
+          <h3>Minecraft</h3>
+          <p>Building things. Destroying things. Mostly destroying things.</p>
+        </div>
+
+
+        <div class="game">
+          <div class="game-icon">🟥</div>
+          <h3>Roblox</h3>
+          <p>Infinite games. Infinite chaos. Infinite possibilities.</p>
+        </div>
+
+
+        <div class="game">
+          <div class="game-icon">🪂</div>
+          <h3>Fortnite</h3>
+          <p>Drop in. Build. Fight. Somehow survive.</p>
+        </div>
+
+
+        <div class="game">
+          <div class="game-icon">🔫</div>
+          <h3>Call of Duty</h3>
+          <p>Fast reactions and questionable levels of competitiveness.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- TESTIMONIAL -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="testimonial">
+
+        <div class="quote">
+          “I thought I was good at gaming...
+          then I met ApexRush_.”
+        </div>
+
+        <div class="person">
+          — Definitely not an opponent who just lost
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="contact">
+
+        <div class="section-label">
+          Contact
+        </div>
+
+        <h2 class="section-title">
+          Want to challenge<br>
+          ApexRush_?
+        </h2>
+
+        <p style="color:#888;">
+          For gaming, collaboration, memes,
+          or extremely serious discussions about
+          who is better at Fortnite.
+        </p>
+
+        <div class="discord-box">
+
+          <div class="discord-icon">
+            🎮
+          </div>
+
+          <div>
+            <div style="
+              color:#777783;
+              font-size:11px;
+              text-transform:uppercase;
+              letter-spacing:2px;
+            ">
+              Discord
+            </div>
+
+            <div class="discord-name">
+              ꂵꀤ꒒꓄ꂦꈤ_
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div>
+        © 2026 ApexRush_ Gaming
+      </div>
+
+      <div class="creator">
+        Website created by
+        <strong>Milen V Shaji</strong>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    console.log(
+      "%c ApexRush_ Gaming Profile ",
+      "background:#8b5cf6;color:white;padding:8px;border-radius:6px;font-weight:bold;"
+    );
+
+    console.log(
+      "Welcome to the ApexRush_ gaming headquarters."
+    );
+
+    console.log(
+      "Creator: Milen V Shaji"
+    );
+
+    // Small Easter egg
+    let clicks = 0;
+
+    document.addEventListener("click", function() {
+
+      clicks++;
+
+      if (clicks === 10) {
+
+        alert(
+          "🎮 APEX MODE ACTIVATED 🎮\n\n" +
+          "You have clicked this website 10 times.\n\n" +
+          "Congratulations.\n" +
+          "You are now 0.001% more gamer."
+        );
+
+        clicks = 0;
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
